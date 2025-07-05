@@ -1,5 +1,3 @@
-# 프론트엔드 Code Convention
-
 ## Folder Structure
 
 ```

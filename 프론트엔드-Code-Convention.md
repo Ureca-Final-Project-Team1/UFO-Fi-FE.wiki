@@ -1,6 +1,5 @@
 <html>
 <body>
-<!--StartFragment--><p><img src="attachment:45c8d162-e77c-417e-a3be-784133d5dbb7:image.png" alt="image.png"></p>
 <h2>Folder Structure</h2>
 <pre><code class="language-xml">📁 public/                        # 정적 자산 관리
 │

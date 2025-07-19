@@ -248,3 +248,60 @@ export default function Layout({ children, className, onClick }: Props) {}
 
 - 각 컴포넌트는 **독립된 폴더**로 관리하고, 관련 파일들을 함께 보관
 - 구현은 **`index.tsx`**에 작성해 **import 경로를 간결하게 유지**
+
+
+### CSS 스타일 컨벤션
+
+> 스타일 폴더 구조 아키텍처
+
+```
+src/styles/
+├── globals.css              # 메인 진입점 (import만)
+├── components/              # 컴포넌트별 스타일
+│   ├── background.css      # 배경 관련
+│   ├── typography.css      # 타이포그래피
+│   ├── buttons.css         # 버튼 스타일
+│   └── layout.css          # 레이아웃 컴포넌트
+└── utils/                   # 재사용 유틸리티
+    ├── layout.css          # 레이아웃 헬퍼
+    └── mobile.css          # 모바일 최적화
+```
+
+#### 분리 기준
+
+**`components/` 폴더:**
+- 특정 컴포넌트 전용 스타일
+- 10줄 이상 또는 복잡한 로직 (가상요소, 미디어쿼리)
+- 관련 클래스 3개 이상
+
+**`utils/` 폴더:**
+- 여러 곳에서 재사용되는 헬퍼 클래스
+- 플랫폼별 최적화 코드
+
+> globals.css 내부에 위치해도 되는 것
+- CSS 변수 (`@theme`, `:root`)
+- 폰트 정의 (`@font-face`)
+- 전역 리셋 (`@layer base`)
+- 1-2줄 간단한 유틸리티
+
+> 스타일 네이밍 작성 규칙
+
+**네이밍:**
+```css
+.nav-container-bg     /* 기능-대상-용도 */
+.exploration-button   /* 용도-타입 */
+.gradient-card-1      /* 스타일-타입-변형 */
+```
+
+**파일 구조:**
+```css
+@layer utilities {
+  /* 스타일 정의 */
+}
+```
+
+**globals.css import:**
+```css
+@import './components/background.css';
+@import './utils/layout.css';
+```
